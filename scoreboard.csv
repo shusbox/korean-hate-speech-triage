@@ -1,0 +1,7 @@
+기록시각,노트북,이름,구분,학습데이터,평가데이터,Precision@50,Precision@100,AP,메모
+2026-12-08 10:56,06_baselines_tfidf,무작위,기준선,-,valid.csv,0.8,0.75,0.7434,np.random.default_rng(42) 로 점수 부여
+2026-12-08 10:56,06_baselines_tfidf,사람 규칙,기준선,-,valid.csv,1.0,1.0,0.8771,"욕설+2, 집단지칭+비하+2, 명령·위협+1, 동점이면 짧은 댓글 우선. 학습 없음"
+2026-12-08 10:56,06_baselines_tfidf,TF-IDF(단어) + 로지스틱 회귀,모델,train_clean.csv,valid.csv,0.98,0.97,0.8876,"token_pattern=\w+, min_df=2, sublinear_tf, max_iter=1000"
+2026-12-08 10:56,06_baselines_tfidf,TF-IDF(단어) + 나이브 베이즈,모델,train_clean.csv,valid.csv,0.98,0.99,0.8887,"token_pattern=\w+, min_df=2, sublinear_tf, MultinomialNB 기본값"
+2026-12-08 10:56,06_baselines_tfidf,TF-IDF(글자 2~4) + 로지스틱 회귀,모델,train_clean.csv,valid.csv,1.0,0.99,0.956,"char_wb 2~4, min_df=2, sublinear_tf, max_iter=1000"
+2026-12-08 11:09,07_kcelectra,KcELECTRA 미세조정,모델,train_clean.csv,valid.csv,1.0,1.0,0.9835,"beomi/KcELECTRA-base-v2022, max_len=128, batch=32, epoch=3, lr=3e-05, warmup=0.1, wd=0.01, mps"
