@@ -6,3 +6,4 @@ out
 *.log*
 CLAUDE.local.md
 .venv/
+models/

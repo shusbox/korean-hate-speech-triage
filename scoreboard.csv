@@ -5,3 +5,5 @@
 2026-12-08 10:56,06_baselines_tfidf,TF-IDF(단어) + 나이브 베이즈,모델,train_clean.csv,valid.csv,0.98,0.99,0.8887,"token_pattern=\w+, min_df=2, sublinear_tf, MultinomialNB 기본값"
 2026-12-08 10:56,06_baselines_tfidf,TF-IDF(글자 2~4) + 로지스틱 회귀,모델,train_clean.csv,valid.csv,1.0,0.99,0.956,"char_wb 2~4, min_df=2, sublinear_tf, max_iter=1000"
 2026-12-08 11:09,07_kcelectra,KcELECTRA 미세조정,모델,train_clean.csv,valid.csv,1.0,1.0,0.9835,"beomi/KcELECTRA-base-v2022, max_len=128, batch=32, epoch=3, lr=3e-05, warmup=0.1, wd=0.01, mps"
+2026-12-08 11:49,08_tuning_threshold,TF-IDF(글자 2~4) + 로지스틱 회귀 (C=3),모델,train_clean.csv,valid.csv,1.0,1.0,0.9574,"C 를 0.01~100 9단계 중 Valid AP 최고로 고름(Valid 점수 낙관적일 수 있음). char_wb 2~4, min_df=2, sublinear_tf, max_iter=1000"
+2026-12-08 13:03,09_final_candidate,"KcELECTRA 미세조정 (최종 후보, 다시 학습·저장)",모델,train_clean.csv,valid.csv,1.0,1.0,0.9839,"07 과 같은 설정(max_len=128, batch=32, epoch=3, lr=3e-05, warmup=0.1, wd=0.01, mps). models/kcelectra_final 에 저장"
